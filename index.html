@@ -70,6 +70,7 @@ h1,h2{white-space:nowrap}
 
 <style>
 #home{overflow-y:auto;gap:14px}
+#home>*,#stats>*{flex:none} /* never squash the cards or list when large text makes the page scroll */
 .htop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .htop h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.4px}
 .hacts{display:flex;gap:8px}
@@ -79,7 +80,8 @@ h1,h2{white-space:nowrap}
 .gcard b{font-size:19px;display:block;line-height:1.15}
 .gcard span{font-size:14px;color:var(--cmute);display:block;margin-top:2px}
 .gcard .res{background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:12px;white-space:nowrap}
-.gicon{width:54px;height:54px;border-radius:14px;background:var(--felt);position:relative;overflow:hidden}
+.gicon{width:54px;height:54px;border-radius:14px;background:#1d6a4b;position:relative;overflow:hidden;flex:none}
+.gicon img{width:100%;height:100%;display:block}
 .hnote{font-size:13px;color:var(--mute);text-align:center;margin:0}
 .chip{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%);vertical-align:-.1em;margin-right:.25em;box-shadow:0 1px 1px rgba(0,0,0,.4)}
 </style>

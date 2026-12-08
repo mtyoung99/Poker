@@ -11,7 +11,7 @@ val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 val webDir = layout.buildDirectory.dir("generated/web")
 val copyWeb by tasks.registering(Sync::class) {
     from(rootProject.projectDir.parentFile) {
-        include("index.html", "js/**", "fonts/**", "icon-192.png")
+        include("index.html", "js/**", "fonts/**", "icons/**", "icon-192.png")
     }
     into(webDir.map { it.dir("www") })
 }

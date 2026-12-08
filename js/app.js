@@ -53,8 +53,8 @@ const stopTimers=()=>{clearTimeout(timer);clearTimeout(autoT);timer=autoT=null};
 function drawHome(){
   const W=$('hero').clientWidth||340,cw=50,cs=[[14,0],[14,1],[13,3],[13,2],[13,0]];
   $('hero').innerHTML=cs.map(([r,s],i)=>cardHTML(CC.make(r,s),W/2-cw/2+(i-2)*36,8+Math.abs(i-2)*6,cw,{z:i})).join('');
-  $('games').innerHTML=ORDER.map(k=>{const g=GD[k],ic=g.icon,n=ic.length,step=n>3?7:11,w=n>3?24:28;
-    return`<button class="gcard" data-v="${k}"><span class="gicon">${ic.map((c,i)=>iconCard(c,27-w/2+(i-(n-1)/2)*step,10,w)).join('')}</span><span><b>${E.V[k].name}</b><span>${g.d}</span></span>${loadSave(k)?'<span class="res">Resume</span>':''}</button>`}).join('');
+  $('games').innerHTML=ORDER.map(k=>{const g=GD[k];
+    return`<button class="gcard" data-v="${k}"><span class="gicon"><img src="icons/${k}.png" alt=""></span><span><b>${E.V[k].name}</b><span>${g.d}</span></span>${loadSave(k)?'<span class="res">Resume</span>':''}</button>`}).join('');
 }
 $('games').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(b)openSetup(b.dataset.v)});
 

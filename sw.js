@@ -2,8 +2,8 @@
 // on the first open; the time stamp skips GitHub's 10-minute server copy) and fall back to the saved copy offline.
 // Other files are served from the saved copy and refreshed in the background.
 // Bump CACHE with every update.
-const CACHE = 'poker-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+const CACHE = 'poker-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icons/holdem.png', 'icons/omaha.png', 'icons/draw.png', 'icons/stud.png',
   'js/cards.js', 'js/engine.js', 'js/bots.js', 'js/coach.js', 'js/settings.js', 'js/sound.js', 'js/app.js',
   'fonts/outfit-400.woff2', 'fonts/outfit-500.woff2', 'fonts/outfit-600.woff2', 'fonts/outfit-700.woff2'];
 self.addEventListener('install', e => {
