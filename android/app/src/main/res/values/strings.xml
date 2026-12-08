@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Poker</string>
+    <string name="holdem">Hold\'em</string>
+    <string name="holdem_long">Texas Hold\'em</string>
+    <string name="omaha">Omaha</string>
+    <string name="draw">Draw</string>
+    <string name="draw_long">Five-Card Draw</string>
+    <string name="stud">Stud</string>
+    <string name="stud_long">Seven-Card Stud</string>
+</resources>

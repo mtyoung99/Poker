@@ -1,0 +1,9 @@
+<resources>
+    <color name="ic_bg">#1D6A4B</color>
+    <color name="felt">#0F3527</color>
+    <style name="Theme.Poker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/felt</item>
+        <item name="android:colorPrimary">@color/ic_bg</item>
+        <item name="android:colorAccent">#FFD34E</item>
+    </style>
+</resources>

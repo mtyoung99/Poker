@@ -1,0 +1,20 @@
+# Checks hand ranking, the rules engine (thousands of computer-played hands), the practice hands and the coach.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['js/**', 'test/**', '.github/workflows/tests.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node test/cards.test.js
+      - run: node test/lessons.test.js
+      - run: node test/engine.test.js

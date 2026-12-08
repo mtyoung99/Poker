@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="holdem" android:enabled="true" android:icon="@drawable/sc_holdem"
+        android:shortcutShortLabel="@string/holdem" android:shortcutLongLabel="@string/holdem_long">
+        <intent android:action="android.intent.action.VIEW" android:data="poker://holdem"
+            android:targetPackage="io.github.mtyoung99.poker"
+            android:targetClass="io.github.mtyoung99.poker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="omaha" android:enabled="true" android:icon="@drawable/sc_omaha"
+        android:shortcutShortLabel="@string/omaha" android:shortcutLongLabel="@string/omaha">
+        <intent android:action="android.intent.action.VIEW" android:data="poker://omaha"
+            android:targetPackage="io.github.mtyoung99.poker"
+            android:targetClass="io.github.mtyoung99.poker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="draw" android:enabled="true" android:icon="@drawable/sc_draw"
+        android:shortcutShortLabel="@string/draw" android:shortcutLongLabel="@string/draw_long">
+        <intent android:action="android.intent.action.VIEW" android:data="poker://draw"
+            android:targetPackage="io.github.mtyoung99.poker"
+            android:targetClass="io.github.mtyoung99.poker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="stud" android:enabled="true" android:icon="@drawable/sc_stud"
+        android:shortcutShortLabel="@string/stud" android:shortcutLongLabel="@string/stud_long">
+        <intent android:action="android.intent.action.VIEW" android:data="poker://stud"
+            android:targetPackage="io.github.mtyoung99.poker"
+            android:targetClass="io.github.mtyoung99.poker.MainActivity" />
+    </shortcut>
+</shortcuts>

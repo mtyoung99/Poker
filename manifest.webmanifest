@@ -1,0 +1,17 @@
+{
+  "name": "Poker",
+  "short_name": "Poker",
+  "description": "Texas Hold'em, Omaha, Five-Card Draw and Seven-Card Stud against computer players, with a coach and results tracking.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d6a4b",
+  "theme_color": "#1d6a4b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
