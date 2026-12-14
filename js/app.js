@@ -1,15 +1,18 @@
 /* The app: home, setup, the table, your actions, the coach, practice hands, style and results. */
 const E=Engine,B=Bots,K=Coach,CC=Cards;
-const TABLES={jade:['Jade','#1d6a4b','#0f3527','#145238','#09241a'],teal:['Teal','#17656c','#0b3337','#0f4c52','#062124'],burgundy:['Burgundy','#7a2635','#3d1219','#5c1a26','#250a0f'],walnut:['Walnut','#6a4429','#2f1d10','#4f311c','#1d1209'],slate:['Slate','#3d4b54','#1d252a','#2b363d','#12181c']};
+const TABLES=BACKDROP.tables; // the same twelve tables as Solitaire: seven felts and five moving liquids (js/backdrop.js)
 const BACKS={red:['Red','#b3261e','#8c1c16'],blue:['Blue','#1f4f9e','#173b78'],green:['Green','#1f6b46','#154d32'],purple:['Purple','#5b3a8c','#432a69']};
 if(!TABLES[OPT.table])OPT.table='jade';if(!BACKS[OPT.back])OPT.back='red';
+const isDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function applyStyle(){
   const tb=TABLES[OPT.table],bk=BACKS[OPT.back],r=document.documentElement.style;
   r.setProperty('--felt',`light-dark(${tb[1]},${tb[2]})`);r.setProperty('--felt2',`light-dark(${tb[3]},${tb[4]})`);
   r.setProperty('--bk1',bk[1]);r.setProperty('--bk2',bk[2]);
   document.body.classList.toggle('cls',OPT.face==='classic');
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=(m.media||'').includes('dark')?tb[2]:tb[1]);
+  BACKDROP.set(BACKDROP.liquid(OPT.table)?OPT.table:'',OPT.flow,isDark());BACKDROP.bars(isDark()?tb[4]:tb[3]);
 }
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyStyle();if(!$('style').hidden)drawStyle()})}catch(e){}
 
 /* ---------- games ---------- */
 const ORDER=['holdem','omaha','draw','stud'];
@@ -541,7 +544,8 @@ function drawStyle(){
   $('faces').innerHTML=[['big','Large print'],['classic','Classic']].map(([k,n])=>`<button class="sty" data-f="${k}" aria-pressed="${OPT.face===k}"><span class="pv ${k==='classic'?'cls':''}">${ex.map((c,i)=>cardHTML(c,14+i*30,8,40)).join('')}</span>${n}</button>`).join('');
   $('suitSet').innerHTML=[[2,'Red and black'],[4,'Four colors']].map(([v,n])=>`<button data-s="${v}" aria-pressed="${OPT.suits===v}">${n}</button>`).join('');
   $('backs').innerHTML=Object.entries(BACKS).map(([k,b])=>`<button data-b="${k}" aria-pressed="${OPT.back===k}"><i style="background:repeating-linear-gradient(45deg,${b[1]} 0 4px,${b[2]} 4px 8px)"></i>${b[0]}</button>`).join('');
-  $('tbls').innerHTML=Object.entries(TABLES).map(([k,t])=>`<button data-tb="${k}" aria-pressed="${OPT.table===k}"><i style="background:radial-gradient(circle at 40% 35%,${t[1]},${t[3]})"></i>${t[0]}</button>`).join('');
+  BACKDROP.picker($('tbls'),{value:OPT.table,move:OPT.flow,night:isDark(),orig:null,accent:'var(--red)',
+    onChange:(v,m)=>{OPT.table=v;OPT.flow=m;restyle()}});
   $('sfxSet').innerHTML=[['1','On'],['0','Off']].map(([v,n])=>`<button data-sfx="${v}" aria-pressed="${(SO.sfx!==false)===(v==='1')}">${n}</button>`).join('');
   $('musSet').innerHTML=[['1','On'],['0','Off']].map(([v,n])=>`<button data-mus="${v}" aria-pressed="${(SO.music!==false)===(v==='1')}">${n}</button>`).join('');
   $('musVol').value=SO.vol==null?.5:SO.vol;
@@ -550,7 +554,6 @@ const restyle=()=>{saveOPT();applyStyle();drawStyle();if(view==='game')render();
 $('faces').addEventListener('click',e=>{const b=e.target.closest('button');if(b){OPT.face=b.dataset.f;restyle()}});
 $('suitSet').addEventListener('click',e=>{const b=e.target.closest('button');if(b){OPT.suits=+b.dataset.s;restyle()}});
 $('backs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){OPT.back=b.dataset.b;restyle()}});
-$('tbls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){OPT.table=b.dataset.tb;restyle()}});
 $('sfxSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SO.sfx=b.dataset.sfx==='1';if(SO.sfx)SO.mute=false;saveSO();drawStyle();setSnd();SND.music();SND.tick()});
 $('musSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SO.music=b.dataset.mus==='1';if(SO.music)SO.mute=false;saveSO();drawStyle();setSnd();SND.init();SND.music()});
 $('musVol').addEventListener('input',e=>{SO.vol=+e.target.value;saveSO();SND.music()});
